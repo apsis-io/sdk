@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { expect, test } from 'bun:test'
-import { anyFieldNe, allFieldsAre, anyPods, noPods, allOf, fieldNoLonger, path } from './perseid.js'
+import { anyFieldNe, allFieldsAre, fieldsNe, fieldsEq, anyPods, noPods, allOf, fieldNoLonger, path } from './perseid.js'
 
 const DEPS = path.ns('default').collectionOf('apps', 'v1', 'deployments')
 
@@ -29,6 +29,16 @@ test('allFieldsAre is the convergence half', () => {
   expect(r).toContain('.min == 3')
   expect(r).toContain('.max == 3')
   expect(r).toContain('&&')
+})
+
+test('fieldsNe and fieldsEq compare two name-ordered Fields projections', () => {
+  const cms = path.ns('overhead').collection('configmaps')
+  expect(String(fieldsNe(cms, 'overhead.apsis/side=src', 'overhead.apsis/side=dst', 'data.v'))).toBe(
+    'Fields("/api/v1/namespaces/overhead/configmaps", "overhead.apsis/side=src", "data.v") != Fields("/api/v1/namespaces/overhead/configmaps", "overhead.apsis/side=dst", "data.v")',
+  )
+  expect(String(fieldsEq(cms, 'role=src', 'role=dst', 'data.a', 'data.b'))).toBe(
+    'Fields("/api/v1/namespaces/overhead/configmaps", "role=src", "data.a") == Fields("/api/v1/namespaces/overhead/configmaps", "role=dst", "data.b")',
+  )
 })
 
 // ⚠ ***THEY ARE NOT NEGATIONS OF EACH OTHER AND MUST NOT BE WRITTEN AS ONE.***

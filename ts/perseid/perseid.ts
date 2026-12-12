@@ -801,6 +801,45 @@ export const allFieldsAre = (
     leaf(E.eq(E.maxOf(E.fields(collection, selector, field)), want)),
   ])
 
+/**
+ * Wake when two name-ordered `Fields(...)` projections over `collection`
+ * differ element-wise (`Fields(collection, lhsSelector, field) != Fields(collection, rhsSelector, rhsField)`).
+ *
+ * Pairwise collection park (ADR-0101): covers any number of pairs N in two
+ * capability calls and one collection watch, without naming individual objects.
+ */
+export const fieldsNe = (
+  collection: CollectionPath,
+  lhsSelector: LabelSelector | '',
+  rhsSelector: LabelSelector | '',
+  field: string,
+  rhsField = field,
+): Resume =>
+  leaf(
+    E.listNe(
+      E.fields(collection, lhsSelector, field),
+      E.fields(collection, rhsSelector, rhsField),
+    ),
+  )
+
+/**
+ * Wake when two name-ordered `Fields(...)` projections over `collection`
+ * agree element-wise (`Fields(collection, lhsSelector, field) == Fields(collection, rhsSelector, rhsField)`).
+ */
+export const fieldsEq = (
+  collection: CollectionPath,
+  lhsSelector: LabelSelector | '',
+  rhsSelector: LabelSelector | '',
+  field: string,
+  rhsField = field,
+): Resume =>
+  leaf(
+    E.listEq(
+      E.fields(collection, lhsSelector, field),
+      E.fields(collection, rhsSelector, rhsField),
+    ),
+  )
+
 export const countNe = (selector: LabelSelector, n: number): Resume =>
   leaf(E.ne(E.length(E.listPods(selector)), n))
 
