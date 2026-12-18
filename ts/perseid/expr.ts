@@ -244,7 +244,7 @@ const intText = (v: IntLike): string => (typeof v === 'number' ? String(Math.tru
  *                    could only materialise forced programs into the
  *                    create-only dance the Cilium Pure's header records.
  */
-export const LANGUAGE_VERSION = 6
+export const LANGUAGE_VERSION = 7
 
 // ---------------------------------------------------------------------------
 // Symbols. One per entry in aperture's `signatures` table.

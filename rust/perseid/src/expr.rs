@@ -378,7 +378,7 @@ pub fn after(at_epoch_millis: i64) -> Expr<Bool> {
 /// its tree red until a tagged release carries this value, and releasing this
 /// first means a program built here declares a language the fleet's radiant
 /// refuses. Tag the release and bump the host in the same change.
-pub const LANGUAGE_VERSION: u32 = 6;
+pub const LANGUAGE_VERSION: u32 = 7;
 
 // ---------------------------------------------------------------------------
 // Properties.
